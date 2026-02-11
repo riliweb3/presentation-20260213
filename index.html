@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIを「使う」から「創る」へ - RiLi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/theme/black.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --accent-color: #00f2ff;
+            --accent-color-2: #ff00ff;
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+        }
+
+        .reveal {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            line-height: 1.0;
+        }
+
+        .reveal h1 {
+            font-size: 3.5em;
+        }
+
+        .reveal h2 {
+            font-size: 2.0em;
+        }
+
+        /* Unbalanced/Artful Utilities */
+        .text-huge {
+            font-size: 5em !important;
+            line-height: 0.9 !important;
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .text-accent-2 {
+            color: var(--accent-color-2);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .align-left {
+            text-align: left;
+        }
+
+        .align-right {
+            text-align: right;
+        }
+
+        .absolute-pos {
+            position: absolute;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        /* Image Styling */
+        .img-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portrait-frame {
+            border: 2px solid var(--accent-color);
+            padding: 10px;
+            border-radius: 50%;
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+            max-width: 100%;
+        }
+
+        /* Slide Specifics */
+        .slide-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section data-background-image="./assets/slide_hero_bg_1770517448609.png">
+                <div class="slide-bg-overlay"></div>
+                <!-- Custom Shape Decoration -->
+                <div
+                    style="position: absolute; top: -100px; left: -100px; width: 300px; height: 300px; border-radius: 50%; border: 2px solid var(--accent-color); opacity: 0.3;">
+                </div>
+
+                <div style="text-align: left; position: relative; z-index: 2;">
+                    <h4 class="text-accent fragment fade-in" style="margin-bottom: 0;">AIを「使う」から</h4>
+                    <h1 class="text-huge text-gradient fragment slide-up" style="margin-top: 0;">「創る」へ</h1>
+                    <div class="fragment fade-in"
+                        style="margin-top: 50px; border-left: 5px solid white; padding-left: 30px;">
+                        <h3 style="font-size: 1.2em;font-weight: 700;">〜岐阜の美容師が「AIエンジニア」を名乗るまで〜</h3>
+                        <p style="font-size: 1.5em; font-weight: 700;">RiLi <span
+                                style="font-size:0.6em; opacity:0.8;">(美容師 / AIエンジニア)</span></p>
+                    </div>
+                </div>
+                <!-- RiBit Peeking -->
+                <img src="./assets/uploaded_media_1770519763449.png" class="fragment slide-up"
+                    style="position: absolute; bottom: -80px; right: 50px; width: 250px; transform: rotate(-10deg); z-index: 10;">
+            </section>
+
+            <!-- Slide 2: Who is RiLi -->
+            <section>
+                <div class="grid-2">
+                    <div style="position: relative;" class="fragment zoom-in">
+                        <img src="./assets/uploaded_media_1770517413847.jpg" class="portrait-frame">
+                    </div>
+                    <div class="align-left">
+                        <h2 class="text-gradient">WHO IS RiLi?</h2>
+                        <p style="font-size: 0.6em; margin-top: -10px; opacity: 0.7;">自己紹介 / 経歴</p>
+                        <div class="glass-card fragment slide-left" style="margin-top: 30px;">
+                            <h3 style="font-size: 1.2em; color: var(--accent-color);">AIエンジニア <span
+                                    style="font-size:0.8em; color:white;">(2025〜)</span></h3>
+                            <h3 style="font-size: 1.2em; color: var(--accent-color-2);">現役美容師 <span
+                                    style="font-size:0.8em; color:white;">(Gifu)</span></h3>
+                            <hr style="border-color: rgba(255,255,255,0.2);">
+                            <p style="font-size: 0.9em; line-height: 1.6;">
+                                元々はただの「ハサミを持つ人」。<br>
+                                現場の課題を解決するために<br>
+                                コードを書き始め、気づけば<br>
+                                <strong class="text-accent">「AIエンジニア」</strong>になっていた。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: My Tools / The Stack -->
+            <section>
+                <div class="grid-2">
+                    <div class="align-left">
+                        <h2 class="text-accent" style="font-size: 3em; margin-bottom: 0px;">THE STACK</h2>
+                        <p style="font-size: 0.6em; margin-top: 0px; opacity: 0.7; margin-bottom: 30px;">私の「道具箱」</p>
+
+                        <div class="fragment fade-up">
+                            <h4 style="color:var(--accent-color);">CORE</h4>
+                            <p style="font-size: 0.8em;">ChatGPT / Claude 3.5 / Gemini 1.5</p>
+                        </div>
+                        <div class="fragment fade-up">
+                            <h4 style="color:var(--accent-color-2);">AUTOMATION</h4>
+                            <p style="font-size: 0.8em;"><strong>n8n</strong> / Dify / Notion API</p>
+                        </div>
+                        <div class="fragment fade-up">
+                            <h4 style="color:var(--accent-color);">CREATIVE</h4>
+                            <p style="font-size: 0.8em;">Midjourney / Fal.ai / Runway</p>
+                        </div>
+
+                        <p class="fragment fade-in"
+                            style="margin-top: 30px; font-weight: bold; border-top: 1px solid gray; padding-top: 20px;">
+                            これらを<span class="text-gradient" style="font-size: 1.2em;">「Orchestration（指揮）」</span>する。
+                        </p>
+                    </div>
+                    <div style="position: relative;" class="fragment zoom-in">
+                        <img src="./assets/slide_tools_collage_1770519657660.png"
+                            style="border-radius: 20px; box-shadow: 0 0 50px rgba(0,242,255,0.2);">
+                        <!-- RiBit Comment -->
+                        <div class="fragment fade-in"
+                            style="position: absolute; bottom: -50px; left: -100px; display: flex; align-items: flex-end;">
+                            <img src="./assets/uploaded_media_1770519763449.png"
+                                style="width: 200px; transform: scaleX(-1);">
+                            <div
+                                style="background: white; color: black; padding: 20px; border-radius: 20px 20px 20px 0; margin-left: -50px; margin-bottom: 100px; font-weight: bold; font-size: 0.8em;">
+                                全部使うんだよ！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: AI as Tool (Typography) -->
+            <section data-background-color="#000">
+                <div class="grid-2">
+                    <div class="fragment slide-right">
+                        <img src="./assets/slide_vertical_abstract_1770519672779.png"
+                            style="height: 600px; border-radius: 20px;">
+                    </div>
+                    <div class="align-left">
+                        <p class="text-accent" style="font-weight:bold; margin-bottom: 0px;">どう使うか vs 何を創るか</p>
+                        <h1 style="font-size: 4em; line-height: 1.1; margin-top: 0;">
+                            「使える」に<br>
+                            <span style="color: #333;">価値はない</span>
+                        </h1>
+                        <div class="fragment fade-up" style="margin-top: 50px;">
+                            <h2 class="text-gradient">HOW <span
+                                    style="font-size:0.5em; vertical-align:middle; color:white;">vs</span> WHAT</h2>
+                            <p>誰でもできることは、価値ではない。<br>「自分の課題」に合わせてブロックを組み立てる発想力。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide Gen 1: Notion Concept -->
+            <section>
+                <div class="grid-2">
+                    <div class="align-left">
+                        <h2 class="text-gradient">NOTION FIRST</h2>
+                        <h3 style="color:white; margin-top: 20px;">AIの前に、<br>まずは「土台」を。</h3>
+                        <p class="fragment fade-in"
+                            style="margin-top: 40px; font-size: 1.5em; font-weight: bold; line-height: 1.6;">
+                            「記憶」じゃなくて<br>
+                            <span class="text-accent" style="font-size: 1.5em;">「記録」</span>する。
+                        </p>
+                    </div>
+                    <div style="position: relative;" class="fragment zoom-in">
+                        <img src="./assets/slide_notion_concept_1770519643743.png"
+                            style="border-radius: 20px; box-shadow: 0 0 50px rgba(255,255,255,0.1);">
+                        <!-- RiBit Comment -->
+                        <div class="fragment fade-in"
+                            style="position: absolute; top: -50px; right: -50px; display: flex; align-items: flex-end;">
+                            <div
+                                style="background: var(--accent-color); color: black; padding: 15px; border-radius: 20px 20px 0 20px; margin-right: -40px; margin-bottom: 80px; font-weight: bold; font-size: 0.8em;">
+                                ここ、テストに出るよ！
+                            </div>
+                            <img src="./assets/uploaded_media_1770519763449.png" style="width: 180px;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide Gen 2: Notion Application -->
+            <section>
+                <h2 class="align-left text-accent">THE SECOND BRAIN</h2>
+                <p class="align-left" style="font-size: 0.6em; margin-top: -10px; opacity: 0.7; margin-bottom: 30px;">
+                    自分だけの「第二の脳」</p>
+                <div class="grid-3">
+                    <div class="glass-card fragment fade-up" data-fragment-index="1">
+                        <h4>TASK</h4>
+                        <p style="font-size: 0.8em; opacity: 0.8;">やるべきことを<br>全て外出しする</p>
+                    </div>
+                    <div class="glass-card fragment fade-up" data-fragment-index="2">
+                        <h4>KNOWLEDGE</h4>
+                        <p style="font-size: 0.8em; opacity: 0.8;">ナレッジベース。<br>自分だけの図書館</p>
+                    </div>
+                    <div class="glass-card fragment fade-up" data-fragment-index="3">
+                        <h4>IDEA</h4>
+                        <p style="font-size: 0.8em; opacity: 0.8;">断片的な思考を<br>整理・構造化する</p>
+                    </div>
+                </div>
+                <p class="fragment fade-in" style="margin-top: 50px;">AIを使いこなすための<br>最強の<span class="text-gradient"
+                        style="font-size: 1.5em;">「母艦」</span>になる。</p>
+            </section>
+
+            <!-- Slide 5: Case Intro -->
+            <section data-background-image="./assets/slide_connect_concept_1770517464910.png">
+                <div class="slide-bg-overlay"></div>
+                <h1 class="text-huge fragment zoom-in">n8n<br>CASE STUDY</h1>
+                <p class="fragment fade-in">アイデア × 実装力 = 魔法</p>
+                <!-- RiBit Flying -->
+                <img src="./assets/uploaded_media_1770519763449.png" class="fragment slide-left"
+                    style="position: absolute; top: 50px; right: 100px; width: 250px; transform: rotate(15deg);">
+            </section>
+
+            <!-- Slide 6: Case 1 Threads -->
+            <section>
+                <div class="grid-2">
+                    <div class="align-left">
+                        <div
+                            style="font-size: 4em; font-weight: 900; opacity: 0.1; position: absolute; top:-50px; left:-20px;">
+                            01</div>
+                        <h3 class="text-accent">AI NEWS AGENT</h3>
+                        <p style="font-size: 0.8em; opacity: 0.8;">for Threads / Instagram</p>
+                        <ul style="font-size: 0.8em; margin-top: 30px; line-height: 2.0;">
+                            <li class="fragment fade-in">📌 <b>Search</b>: 最新AIニュース自動収集</li>
+                            <li class="fragment fade-in">🤖 <b>Write</b>: Geminiが記事選定＆執筆</li>
+                            <li class="fragment fade-in">🎨 <b>Design</b>: Fal.aiで画像生成</li>
+                            <li class="fragment fade-in">🚀 <b>Post</b>: 全自動投稿</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card fragment slide-right">
+                        <p style="text-align: center; font-weight: bold; font-size: 1.5em;">寝ている間に<br>「自分専用メディア」が稼働</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Case 2 TikTok -->
+            <section>
+                <div class="grid-2">
+                    <div class="align-left">
+                        <div
+                            style="font-size: 4em; font-weight: 900; opacity: 0.1; position: absolute; top:-50px; left:-20px;">
+                            02</div>
+                        <h3 class="text-accent-2">SHORT VIDEO BOT</h3>
+                        <p style="font-size: 0.8em; opacity: 0.8;">for TikTok</p>
+                        <ul style="font-size: 0.8em; margin-top: 30px; line-height: 2.0;">
+                            <li class="fragment fade-in">💡 <b>Idea</b>: スケジュール起動で企画出し</li>
+                            <li class="fragment fade-in">📝 <b>Script</b>: Geminiが台本作成</li>
+                            <li class="fragment fade-in">🗣️ <b>Avator</b>: キャラクター動画生成</li>
+                            <li class="fragment fade-in">🎬 <b>Upload</b>: 自動アップロード</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card fragment slide-right">
+                        <p style="text-align: center; font-weight: bold; font-size: 1.5em;">動画編集という<br>「重労働」をゼロに</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Case 3 Manager -->
+            <section>
+                <div class="grid-2">
+                    <div class="align-left">
+                        <div
+                            style="font-size: 4em; font-weight: 900; opacity: 0.1; position: absolute; top:-50px; left:-20px;">
+                            03</div>
+                        <h3 class="text-accent">SALON MANAGER</h3>
+                        <p style="font-size: 0.8em; opacity: 0.8;">Daily Report Automation</p>
+                        <ul style="font-size: 0.8em; margin-top: 30px; line-height: 2.0;">
+                            <li class="fragment fade-in">📊 <b>Notion</b>: 勤怠・売上・タスク全取得</li>
+                            <li class="fragment fade-in">🧠 <b>Analysis</b>: 達成率・優先度計算</li>
+                            <li class="fragment fade-in">📢 <b>Notify</b>: 朝イチLINEでアドバイス</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card fragment slide-right">
+                        <p style="text-align: center; font-weight: bold; font-size: 1.5em;">「管理職」を<br>AIに代行させる</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide: Decentralization Intro -->
+            <section data-background-color="#050505">
+                <div class="grid-2">
+                    <div class="align-left">
+                        <h2 class="text-gradient">CENTRALIZED <br>to<br> DECENTRALIZED</h2>
+                        <h3 style="color:white; font-size: 1.2em; margin-top: 20px;">情報の民主化と、個の台頭</h3>
+                        <div class="glass-card fragment fade-in" style="margin-top: 30px;">
+                            <p style="font-size: 0.9em; line-height: 1.8;">
+                                事務所や組織（Center）が力を持つ時代から、<br>
+                                <strong class="text-accent">「個（Node）」</strong>がネットワークを作り、<br>
+                                信頼で繋がる時代へ。
+                            </p>
+                            <hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">
+                            <p style="font-size: 0.8em; opacity: 0.8;">
+                                例：フリーランス美容師、エージェント制への移行
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CSS Visualization of Decentralized Network -->
+                    <div style="position: relative; height: 400px; width: 400px;">
+                        <div class="fragment fade-out"
+                            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px dashed gray; display:flex; align-items:center; justify-content:center;">
+                            <span style="color:gray; font-size:0.8em;">Center</span>
+                        </div>
+                        <!-- Orbiting Nodes -->
+                        <div class="fragment zoom-in"
+                            style="position: absolute; top: 20px; left: 50px; width: 60px; height: 60px; background: var(--accent-color); border-radius: 50%; box-shadow: 0 0 20px var(--accent-color);">
+                        </div>
+                        <div class="fragment zoom-in"
+                            style="position: absolute; bottom: 50px; right: 20px; width: 80px; height: 80px; background: var(--accent-color-2); border-radius: 50%; box-shadow: 0 0 20px var(--accent-color-2);">
+                        </div>
+                        <div class="fragment zoom-in"
+                            style="position: absolute; top: 150px; right: -20px; width: 50px; height: 50px; background: white; border-radius: 50%; box-shadow: 0 0 20px white;">
+                        </div>
+                        <div class="fragment zoom-in"
+                            style="position: absolute; top: 200px; left: -20px; width: 40px; height: 40px; background: #ffff00; border-radius: 50%; box-shadow: 0 0 20px #ffff00;">
+                        </div>
+
+                        <!-- Lines connecting nodes (Static for simplicity, but implied connection) -->
+                        <svg class="fragment fade-in"
+                            style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:-1;">
+                            <line x1="80" y1="50" x2="350" y2="175" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
+                            <line x1="350" y1="175" x2="320" y2="350" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
+                            <line x1="320" y1="350" x2="50" y2="220" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
+                            <line x1="50" y1="220" x2="80" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
+                        </svg>
+
+                        <!-- RiBit Comment -->
+                        <div class="fragment fade-in"
+                            style="position: absolute; bottom: -80px; left: -50px; display: flex; align-items: flex-end;">
+                            <img src="./assets/uploaded_media_1770519763449.png"
+                                style="width: 150px; transform: scaleX(-1);">
+                            <div
+                                style="background: white; color: black; padding: 15px; border-radius: 20px 20px 20px 0; margin-left: -30px; margin-bottom: 70px; font-weight: bold; font-size: 0.8em;">
+                                権力が分散してる！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide: Blockchain / Legitimate Eval -->
+            <section>
+                <div class="grid-2">
+                    <div style="position: relative;">
+                        <!-- Abstract CSS Art for Blockchain/Value -->
+                        <div class="fragment fade-in"
+                            style="width: 300px; height: 300px; border: 5px solid var(--accent-color); transform: rotate(45deg); position: absolute; top: 50px; left: 50px; box-shadow: 0 0 30px var(--accent-color);">
+                        </div>
+                        <div class="fragment fade-in"
+                            style="width: 300px; height: 300px; border: 5px solid var(--accent-color-2); transform: rotate(20deg); position: absolute; top: 50px; left: 50px; mix-blend-mode: screen;">
+                        </div>
+                        <h1 class="fragment zoom-in"
+                            style="position: absolute; top: 120px; left: 100px; font-size: 3em; color: white; text-shadow: 0 0 20px black;">
+                            VALUE</h1>
+                    </div>
+
+                    <div class="align-left">
+                        <h2 class="text-accent">BLOCKCHAIN</h2>
+                        <h3 style="color:white; font-size: 1.2em; margin-top: 10px;">「正当な評価」が得られる社会へ</h3>
+                        <div class="glass-card fragment fade-up" style="margin-top: 30px;">
+                            <p style="font-size: 0.9em; line-height: 1.8;">
+                                技術が「信頼」を担保する。<br>
+                                誰かの許可を待つ必要はない。<br>
+                                <span class="text-gradient">あなたの出した価値が、<br>そのままあなたの資産になる。</span>
+                            </p>
+                        </div>
+
+                        <!-- RiBit Comment -->
+                        <div class="fragment fade-in" style="display: flex; align-items: center; margin-top: 20px;">
+                            <img src="./assets/uploaded_media_1770519763449.png"
+                                style="width: 100px; margin-right: 20px;">
+                            <div
+                                style="background: var(--accent-color-2); color: white; padding: 10px 20px; border-radius: 20px; font-weight: bold;">
+                                努力が報われる世界！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Philosophy -->
+            <section data-background-image="./assets/slide_future_vision_1770517478901.png">
+                <div class="slide-bg-overlay"></div>
+                <h1>100 x 100 x 100</h1>
+                <div class="grid-3" style="margin-top: 50px;">
+                    <div class="fragment fade-up">
+                        <h2 style="color:var(--accent-color);">職業</h2>
+                        <p>Beauty</p>
+                    </div>
+                    <div class="fragment fade-up">
+                        <h2 style="color:white;">デジタル</h2>
+                        <p>AI / Notion</p>
+                    </div>
+                    <div class="fragment fade-up">
+                        <h2 style="color:var(--accent-color-2);">資産・信用</h2>
+                        <p>Community / Trust</p>
+                    </div>
+                </div>
+                <p class="fragment zoom-in" style="margin-top: 50px; font-weight: 900; font-size: 2em;">=
+                    1,000,000分の1の「個」へ</p>
+                <img src="./assets/uploaded_media_1770519763449.png" class="fragment fade-in"
+                    style="position: absolute; bottom: 0; left: 0; width: 400px; filter: drop-shadow(0 0 20px cyan);">
+            </section>
+
+            <!-- Slide 10: Closing -->
+            <section>
+                <h2 class="align-left">未来は「個」の手の中に</h2>
+                <div class="grid-2" style="margin-top: 50px;">
+                    <div class="align-left">
+                        <p>岐阜の美容師でも、ここまでできます。<br>場所も、職業も、経験も関係ない。</p>
+                        <br>
+                        <p class="text-accent">AIという「最強の道具」を使って、<br>あなたは何を創りますか？</p>
+                    </div>
+                    <div>
+                        <!-- Add QR Code placeholder or similar if needed -->
+                        <div
+                            style="border: 2px solid white; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            QR CODE
+                        </div>
+                        <p style="font-size: 0.8em; margin-top: 10px;">Instagram / Threads</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            width: 1920,
+            height: 1080,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0,
+            transition: 'slide', // none/fade/slide/convex/concave/zoom
+            backgroundTransition: 'zoom'
+        });
+    </script>
+</body>
+
+</html>
